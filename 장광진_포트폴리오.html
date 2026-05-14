@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장광진 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0D0D0D;--dark:#111;--mid:#1E1E1E;--gray:#888;
+  --light:#F5F5F5;--white:#fff;
+  --accent:#111;--accent-light:#333;
+  --gold:#C8A97E;--gold-light:#E8D5B7;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cursor{position:fixed;width:8px;height:8px;background:var(--black);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+#cursor-ring{position:fixed;width:32px;height:32px;border:1.5px solid rgba(0,0,0,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .12s ease,width .3s,height .3s,opacity .3s;opacity:.7}
+body:hover #cursor{opacity:1}
+
+/* PROGRESS BAR */
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--black);z-index:200;width:0%;transition:width .05s linear}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(24px, calc(50vw - 530px));height:56px;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(0,0,0,.07);
+}
+.nav-logo{font-family:'Pretendard',sans-serif;font-size:16px;font-weight:900;color:var(--black);letter-spacing:2px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:11px;font-weight:600;color:#aaa;
+  text-decoration:none;letter-spacing:1.5px;text-transform:uppercase;
+  transition:color .2s;position:relative;padding-bottom:4px
+}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--black);transition:width .3s}
+.nav-links a:hover{color:var(--black)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--black)}
+
+/* HERO */
+#hero{
+  min-height:100vh;background:var(--white);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px max(24px, calc(50vw - 530px)) 60px;position:relative;overflow:hidden;
+  border-bottom:1px solid #E8E8E8
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 60% at 85% 30%,rgba(200,169,126,.07) 0%,transparent 70%);
+}
+.hero-noise{
+  position:absolute;inset:0;pointer-events:none;opacity:.015;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+.hero-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gray);margin-bottom:20px;opacity:0;animation:fadeUp .8s .2s forwards
+}
+.hero-title{
+  font-size:clamp(38px,6vw,80px);font-weight:900;line-height:1.15;
+  color:var(--black);letter-spacing:-2px;max-width:860px;margin-bottom:24px;
+  opacity:0;animation:fadeUp .8s .4s forwards
+}
+.hero-title .gold{color:var(--gold)}
+.hero-title .typed-cursor{color:var(--gold);animation:blink .8s infinite}
+.hero-desc{
+  font-size:clamp(14px,1.5vw,17px);color:#666;
+  max-width:480px;line-height:1.85;margin-bottom:40px;
+  opacity:0;animation:fadeUp .8s .6s forwards
+}
+.hero-cta{
+  display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .8s forwards
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:14px 28px;border-radius:3px;text-decoration:none;
+  transition:all .25s;border:none;cursor:none;font-family:'Pretendard',sans-serif
+}
+.btn-gold{background:var(--black);color:var(--white)}
+.btn-gold:hover{background:#333;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn-outline{background:transparent;color:var(--black);border:1px solid #ccc}
+.btn-outline:hover{background:var(--light);border-color:#999;transform:translateY(-2px)}
+.hero-scroll-hint{
+  position:absolute;bottom:32px;left:48px;
+  display:flex;align-items:center;gap:10px;
+  color:#bbb;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s 1.2s forwards
+}
+.scroll-line{width:32px;height:1px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.scroll-line::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:rgba(0,0,0,.4);animation:slideLine 2s 1.5s infinite
+}
+@keyframes slideLine{0%{left:-100%}100%{left:200%}}
+
+/* MARQUEE (brand ticker) */
+.marquee-section{
+  background:var(--black);padding:14px 0;overflow:hidden;
+  border-top:none
+}
+.marquee-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marquee 18s linear infinite
+}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-item{
+  font-family:'Pretendard',sans-serif;font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);
+  padding:0 40px;display:inline-flex;align-items:center;gap:32px
+}
+.marquee-item::after{content:'✦';opacity:.3;color:var(--gold)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION BASE */
+section{padding:72px max(24px, calc(50vw - 530px))}
+.sec-label{
+  font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px
+}
+.sec-title{
+  font-size:clamp(26px,3.5vw,46px);font-weight:900;
+  line-height:1.2;letter-spacing:-1px;margin-bottom:8px
+}
+.sec-title.white{color:var(--white)}
+.sec-bar{width:36px;height:2px;background:var(--black);margin-bottom:40px;border-radius:2px}
+
+/* ABOUT */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center;max-width:100%}
+.about-img-wrap{position:relative}
+.about-img{
+  width:100%;aspect-ratio:3/4;background:var(--light);
+  border-radius:4px;overflow:hidden;display:flex;align-items:center;
+  justify-content:center;position:relative
+}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img-ph{display:flex;flex-direction:column;align-items:center;gap:10px;color:#aaa;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.about-img-ph svg{opacity:.2}
+.about-badge{
+  position:absolute;bottom:-16px;right:-16px;
+  background:var(--gold);padding:16px 20px;border-radius:4px;
+  font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--black);white-space:nowrap;
+  box-shadow:0 8px 24px rgba(200,169,126,.4)
+}
+.about-text{font-size:15px;line-height:1.85;color:#444;margin-bottom:16px}
+.about-text strong{color:var(--black);font-weight:700}
+.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.trait{
+  background:var(--light);padding:14px 16px;border-radius:4px;
+  border-left:2px solid var(--gold);transition:background .2s,transform .2s
+}
+.trait:hover{background:#EAEAEA;transform:translateX(4px)}
+.trait-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.trait-val{font-size:13px;font-weight:600;color:var(--black)}
+
+/* WHAT I DO */
+#whatido{background:var(--light);padding:72px 48px;border-top:1px solid #E8E8E8}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px;max-width:100%}
+.skill-card{
+  background:var(--white);padding:32px 28px;position:relative;overflow:hidden;
+  transition:box-shadow .3s,transform .3s;border:1px solid #E8E8E8;border-radius:4px
+}
+.skill-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--black);transform:scaleX(0);transform-origin:left;transition:transform .3s
+}
+.skill-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.08);transform:translateY(-4px)}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card:hover .skill-num{color:rgba(0,0,0,.07)}
+.skill-num{
+  font-family:'Pretendard',sans-serif;font-size:40px;font-weight:900;
+  color:rgba(0,0,0,.04);line-height:1;margin-bottom:16px;
+  transition:color .3s
+}
+.skill-name{font-size:14px;font-weight:700;color:var(--black);margin-bottom:8px}
+.skill-desc{font-size:12px;color:#999;line-height:1.7}
+.skill-icon{
+  position:absolute;top:24px;right:24px;width:32px;height:32px;
+  background:var(--light);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s
+}
+.skill-icon svg{stroke:#bbb;transition:stroke .3s}
+.skill-card:hover .skill-icon{background:#F0F0F0}
+.skill-card:hover .skill-icon svg{stroke:var(--black)}
+
+/* STATS STRIP */
+.stats-strip{background:var(--light);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E8E8E8;border-bottom:1px solid #E8E8E8}
+.stat-cell{
+  padding:32px 24px;text-align:center;
+  border-right:1px solid #E0E0E0;
+  transition:background .2s
+}
+.stat-cell:last-child{border-right:none}
+.stat-cell:hover{background:#EAEAEA}
+.stat-num{
+  font-family:'Pretendard',sans-serif;font-size:36px;font-weight:900;
+  color:var(--black);line-height:1;margin-bottom:4px
+}
+.stat-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#aaa}
+
+/* WORK — CARD GRID */
+#work{background:var(--white)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.wcard{border:1px solid #E8E8E8;border-radius:6px;overflow:hidden;cursor:none;transition:box-shadow .3s,transform .3s;background:var(--white)}
+.wcard:hover{box-shadow:0 12px 36px rgba(0,0,0,.1);transform:translateY(-4px)}
+.wcard-thumb{aspect-ratio:4/3;background:var(--light);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.wcard-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.wcard:hover .wcard-thumb img{transform:scale(1.05)}
+.wcard-thumb-ph{display:flex;flex-direction:column;align-items:center;gap:8px;color:#ccc;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.wcard-thumb-ph svg{opacity:.2}
+.wcard-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.wcard:hover .wcard-overlay{opacity:1}
+.wcard-overlay-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,.6);padding:8px 18px;border-radius:100px}
+.wcard-body{padding:18px 20px 20px}
+.wcard-cat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:7px}
+.wcard-title{font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.35;color:var(--black);margin-bottom:12px}
+.wcard-stat{display:inline-flex;align-items:baseline;gap:4px;background:var(--light);padding:4px 11px;border-radius:100px;margin-bottom:12px}
+.wcard-stat-val{font-size:12px;font-weight:800;color:var(--black)}
+.wcard-stat-lbl{font-size:10px;font-weight:600;color:#aaa;letter-spacing:.3px}
+.wcard-tags{display:flex;gap:5px;flex-wrap:wrap}
+.wcard-tag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:100px;background:var(--white);color:#888;letter-spacing:.3px;border:1px solid #E8E8E8}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:48px 24px 80px;pointer-events:none;transition:background .3s}
+.modal-backdrop.open{background:rgba(0,0,0,.65);pointer-events:all}
+.modal{background:var(--white);border-radius:10px;width:100%;max-width:780px;transform:translateY(28px) scale(.97);opacity:0;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .38s;position:relative;overflow:hidden;flex-shrink:0;margin:auto}
+.modal-backdrop.open .modal{transform:translateY(0) scale(1);opacity:1}
+.modal-close{position:absolute;top:14px;right:14px;z-index:10;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid #E0E0E0;cursor:none;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.modal-close:hover{background:var(--light)}
+.modal-close svg{stroke:#555}
+.modal-hero{aspect-ratio:16/9;background:var(--light);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.modal-hero img{width:100%;height:100%;object-fit:cover}
+.modal-hero-ph{display:flex;flex-direction:column;align-items:center;gap:10px;color:#ccc;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.modal-hero-ph svg{opacity:.2}
+.modal-body{padding:28px 32px 32px}
+.modal-cat{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin-bottom:8px}
+.modal-title{font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.5px;line-height:1.2;color:var(--black);margin-bottom:14px}
+.modal-desc{font-size:14px;line-height:1.85;color:#555;margin-bottom:20px}
+.modal-stats{display:flex;gap:28px;margin-bottom:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid #EBEBEB}
+.modal-stat-val{font-size:24px;font-weight:900;color:var(--black);line-height:1;margin-bottom:3px}
+.modal-stat-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#aaa}
+.modal-sub{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:12px}
+.modal-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.modal-photo{aspect-ratio:4/3;background:var(--light);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.modal-photo img{width:100%;height:100%;object-fit:cover}
+.modal-photo-ph{display:flex;flex-direction:column;align-items:center;gap:6px;color:#ccc;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.modal-photo-ph svg{opacity:.15}
+.modal-tags{display:flex;gap:6px;flex-wrap:wrap}
+.modal-tag{font-size:11px;font-weight:600;padding:5px 12px;border-radius:100px;background:var(--light);color:#555;letter-spacing:.5px}
+
+/* EXPERIENCE TIMELINE */
+#experience{background:var(--white);padding:72px 48px;border-top:1px solid #E8E8E8}
+#experience .sec-title{color:var(--black)}
+.exp-tabs{display:flex;gap:0;margin-top:40px;max-width:100%;border-bottom:1px solid #E0E0E0}
+.exp-tab{
+  font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:#aaa;padding:12px 24px;cursor:none;
+  border-bottom:2px solid transparent;transition:all .2s;background:none;border-left:none;border-right:none;border-top:none;
+  font-family:'Pretendard',sans-serif
+}
+.exp-tab:hover{color:#555}
+.exp-tab.active{color:var(--black);border-bottom-color:var(--black)}
+.exp-panels{max-width:100%;margin-top:0}
+.exp-panel{display:none;padding:32px 0;animation:panelFade .4s ease}
+.exp-panel.active{display:block}
+@keyframes panelFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.exp-company{font-size:22px;font-weight:900;color:var(--black);letter-spacing:-.5px}
+.exp-role-badge{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--light);color:#555;padding:6px 14px;border-radius:100px;border:1px solid #E0E0E0
+}
+.exp-period{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:16px}
+.exp-bullets{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.exp-bullets li{
+  font-size:13px;color:#555;line-height:1.65;
+  padding:12px 16px 12px 28px;position:relative;
+  background:var(--light);border-radius:3px;
+  transition:background .2s,color .2s;border:1px solid #EBEBEB
+}
+.exp-bullets li:hover{background:#EAEAEA;color:var(--black)}
+.exp-bullets li::before{content:'→';position:absolute;left:10px;color:var(--black);font-size:11px}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--light);border-top:1px solid #E8E8E8}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px;max-width:100%}
+.ach-card{
+  padding:32px 24px;background:var(--white);
+  position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;
+  border:1px solid #E8E8E8;border-radius:4px
+}
+.ach-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--black)}
+.ach-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,0,0,.02),transparent);
+  opacity:0;transition:opacity .3s
+}
+.ach-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.08);transform:translateY(-4px)}
+.ach-card:hover::after{opacity:1}
+.ach-num{
+  font-family:'Pretendard',sans-serif;font-size:40px;font-weight:900;
+  color:var(--black);line-height:1;margin-bottom:6px
+}
+.ach-num sup{font-size:16px;font-weight:700;color:#aaa}
+.ach-title{font-size:13px;font-weight:700;color:var(--black);margin-bottom:6px;line-height:1.4}
+.ach-org{font-size:11px;color:var(--gray);line-height:1.5}
+
+/* CONTACT */
+#contact{
+  background:var(--white);padding:80px 48px;border-top:1px solid #E8E8E8;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  max-width:none
+}
+.contact-left{}
+.contact-left .sec-title{color:var(--black);margin-bottom:16px}
+.contact-sub{font-size:14px;color:#888;line-height:1.8;max-width:380px}
+.contact-right{display:flex;flex-direction:column;gap:12px}
+.contact-link{
+  display:flex;align-items:center;gap:16px;padding:18px 22px;
+  border:1px solid #E0E0E0;border-radius:4px;
+  text-decoration:none;transition:all .25s;
+  background:var(--white)
+}
+.contact-link:hover{
+  background:var(--light);border-color:#ccc;
+  transform:translateX(6px)
+}
+.contact-link-icon{
+  width:36px;height:36px;background:var(--light);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .25s
+}
+.contact-link:hover .contact-link-icon{background:#E0E0E0}
+.contact-link-icon svg{stroke:#888;transition:stroke .25s}
+.contact-link:hover .contact-link-icon svg{stroke:var(--black)}
+.contact-link-text{}
+.contact-link-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:2px}
+.contact-link-val{font-size:14px;font-weight:600;color:var(--black)}
+
+/* FOOTER */
+footer{
+  background:var(--light);border-top:1px solid #E8E8E8;
+  padding:18px 48px;display:flex;justify-content:space-between;align-items:center
+}
+.footer-name{font-family:'Pretendard',sans-serif;font-size:12px;font-weight:800;color:#bbb;letter-spacing:2px}
+.footer-copy{font-size:11px;color:#ccc}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-24px);transition:opacity .7s ease,transform .7s ease}
+.reveal-l.in{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal-r.in{opacity:1;transform:translateX(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  section{padding:56px 20px}
+  #hero{padding:80px 20px 56px}
+  .about-grid,#contact{grid-template-columns:1fr;direction:ltr}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .ach-grid{grid-template-columns:1fr 1fr}
+  .stats-strip{grid-template-columns:1fr 1fr}
+  footer{padding:16px 20px}
+  .about-badge{right:0;bottom:-12px}
+  #contact{padding:56px 20px}
+  #whatido{padding:56px 20px}
+  #experience{padding:56px 20px}
+  #achievements{padding:56px 20px}
+}
+@media(max-width:560px){
+  .skills-grid,.ach-grid,.work-grid{grid-template-columns:1fr}
+  .stats-strip{grid-template-columns:1fr 1fr}
+  .modal-photos{grid-template-columns:1fr 1fr}
+  .modal-body{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JKJ</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#whatido">역량</a></li>
+    <li><a href="#work">프로젝트</a></li>
+    <li><a href="#experience">경험</a></li>
+    <li><a href="#achievements">수상</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <p class="hero-eyebrow">Brand &amp; Marketing Planner</p>
+  <h1 class="hero-title">
+    장광진은<br>
+    기획하고, 실행하고,<br>
+    <span class="gold" id="typed-target"></span><span class="typed-cursor">|</span>
+  </h1>
+  <p class="hero-desc">
+    오프라인 행사 기획부터 콘텐츠 제작, 현장 운영까지 —<br>
+    브랜드 경험이 가장 강한 유대감을 만든다는 믿음으로 일합니다.
+  </p>
+  <div class="hero-cta">
+    <a href="#work" class="btn btn-gold">프로젝트 보기</a>
+    <a href="#contact" class="btn btn-outline">연락하기</a>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">FM커뮤니케이션즈</span>
+    <span class="marquee-item">넥슨 · 메이플스토리</span>
+    <span class="marquee-item">류텐아카이브</span>
+    <span class="marquee-item">NINJA MAG 플리마켓</span>
+    <span class="marquee-item">인천공항 × 서비스학회</span>
+    <span class="marquee-item">FM커뮤니케이션즈</span>
+    <span class="marquee-item">넥슨 · 메이플스토리</span>
+    <span class="marquee-item">류텐아카이브</span>
+    <span class="marquee-item">NINJA MAG 플리마켓</span>
+    <span class="marquee-item">인천공항 × 서비스학회</span>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-cell">
+    <div class="stat-num" data-target="6">0</div>
+    <div class="stat-lbl">행사 운영 건수</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num" data-target="23000" data-suffix="만+">0</div>
+    <div class="stat-lbl">SNS 팔로워</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num" data-target="545">0</div>
+    <div class="stat-lbl">플리마켓 방문자</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num" data-target="4">0</div>
+    <div class="stat-lbl">공모전 수상</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-l">
+      <div class="about-img">
+        <!-- <img src="profile.jpg" alt="장광진"> -->
+        <div class="about-img-ph">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span>프로필 사진</span>
+        </div>
+      </div>
+      <div class="about-badge">우수 실습생 선정</div>
+    </div>
+    <div class="reveal-r">
+      <p class="sec-label">About Me</p>
+      <h2 class="sec-title">직감과 감성으로<br>움직이는 기획자</h2>
+      <div class="sec-bar"></div>
+      <p class="about-text">경상계열 전공에 <strong>마케팅·브랜드 기획</strong> 직무를 목표로 하는 취업준비생입니다. 성향적으로는 내향형이지만, 사람과의 커뮤니케이션에서 강점을 발휘하는 타입입니다.</p>
+      <p class="about-text"><strong>사람의 공감을 끌어내는 콘텐츠 감각</strong>이 핵심 강점입니다. 계획보다는 일단 시작하고 맞춰가는 실행형이면서도, 한번 맡은 일은 끝까지 책임지는 성실함이 있습니다.</p>
+      <div class="trait-grid">
+        <div class="trait"><div class="trait-label">성향</div><div class="trait-val">내향형 커뮤니케이터</div></div>
+        <div class="trait"><div class="trait-label">판단</div><div class="trait-val">직감 &amp; 감성 기반</div></div>
+        <div class="trait"><div class="trait-label">방식</div><div class="trait-val">실행형 · 책임형</div></div>
+        <div class="trait"><div class="trait-label">강점</div><div class="trait-val">콘텐츠 공감 감각</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="whatido">
+  <p class="sec-label">What I Do</p>
+  <h2 class="sec-title">6가지 핵심 역량</h2>
+  <div class="sec-bar"></div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-num">01</div>
+      <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div class="skill-name">오프라인 이벤트 기획 &amp; 운영</div>
+      <div class="skill-desc">굿즈 기획, 장소 대관, 현장 통제까지 행사 전 과정을 직접 소화합니다.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">02</div>
+      <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <div class="skill-name">콘텐츠 기획 &amp; 제작</div>
+      <div class="skill-desc">저장·공유율 높은 콘텐츠를 기획하고 디자인·에디팅까지 원스톱으로 제작합니다.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">03</div>
+      <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="skill-name">브랜드 협업 &amp; 미디어킷</div>
+      <div class="skill-desc">미디어킷을 직접 제작해 브랜드 협업 광고를 주도적으로 기획·진행합니다.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">04</div>
+      <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="skill-name">현장 실행력</div>
+      <div class="skill-desc">아이디어를 실제 공간에서 작동하게 만드는 실행력 — 셀러까지 직접 뜁니다.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">05</div>
+      <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <div class="skill-name">패션 큐레이팅</div>
+      <div class="skill-desc">한·일 패션 레퍼런스 교차 큐레이팅, 공백 활용·밈 재구성 훅 전략 구사.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-num">06</div>
+      <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+      <div class="skill-name">아이디어 기획 &amp; 공모전</div>
+      <div class="skill-desc">누적 4회 수상. 아이디어를 논리·스토리로 구체화해 수상으로 이어냅니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TABS -->
+<section id="experience">
+  <p class="sec-label">Professional Experience</p>
+  <h2 class="sec-title">현장에서 쌓은<br>실전 경험들</h2>
+  <div class="sec-bar"></div>
+  <div class="exp-tabs">
+    <button class="exp-tab active" data-panel="p1">FM커뮤니케이션즈</button>
+    <button class="exp-tab" data-panel="p2">류텐아카이브</button>
+    <button class="exp-tab" data-panel="p3">NINJA MAG</button>
+    <button class="exp-tab" data-panel="p4">공모전</button>
+  </div>
+  <div class="exp-panels">
+    <div class="exp-panel active" id="p1">
+      <div class="exp-top">
+        <div>
+          <div class="exp-company">FM커뮤니케이션즈</div>
+          <div class="exp-period">Internship</div>
+        </div>
+        <span class="exp-role-badge">프로모션 기획 인턴</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>넥슨·메이플스토리 등 대형 IP 오프라인 행사 6건 기획·운영</li>
+        <li>굿즈 기획, 장소 대관, 현장 통제 전 과정 담당</li>
+        <li>우수 실습생으로 선정</li>
+        <li>오프라인 브랜드 경험이 가장 강한 유대감을 만든다는 믿음 실무로 증명</li>
+      </ul>
+    </div>
+    <div class="exp-panel" id="p2">
+      <div class="exp-top">
+        <div>
+          <div class="exp-company">류텐아카이브</div>
+          <div class="exp-period">SNS Media · 패션 매거진</div>
+        </div>
+        <span class="exp-role-badge">콘텐츠 기획자 / 에디터</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>팔로워 2.3만 패션 매거진 초기 멤버 합류</li>
+        <li>콘텐츠 기획·제작·디자인·에디팅 전담</li>
+        <li>한·일 패션 레퍼런스 교차 큐레이팅</li>
+        <li>공백 활용·밈 재구성 훅 전략으로 저장·공유율 향상</li>
+        <li>미디어킷 직접 제작 후 브랜드 협업 광고 진행</li>
+      </ul>
+    </div>
+    <div class="exp-panel" id="p3">
+      <div class="exp-top">
+        <div>
+          <div class="exp-company">NINJA MAG 플리마켓</div>
+          <div class="exp-period">Event · Flea Market</div>
+        </div>
+        <span class="exp-role-badge">기획 / 현장 운영 / 셀러</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>아이디어 구체화 단계부터 기획 전 과정 참여</li>
+        <li>현장 안전 동선 관리 담당</li>
+        <li>셀러로 직접 참가</li>
+        <li>방문자 545명, 총 매출 1,367만원 달성</li>
+      </ul>
+    </div>
+    <div class="exp-panel" id="p4">
+      <div class="exp-top">
+        <div>
+          <div class="exp-company">공모전 4회 수상</div>
+          <div class="exp-period">Competition</div>
+        </div>
+        <span class="exp-role-badge">아이디어 기획 / 발표</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>인천공항 주최 한국 서비스학회 추계 대학생 학술대회 대상</li>
+        <li>누적 4회 수상 경력</li>
+        <li>아이디어 발굴부터 논리 구조화, 발표까지 전 과정 주도</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section id="work">
+  <p class="sec-label">Featured Work</p>
+  <h2 class="sec-title">직접 기획하고,<br>현장에서 증명한 프로젝트</h2>
+  <div class="sec-bar"></div>
+  <div class="work-grid">
+
+    <div class="wcard reveal" data-project="0">
+      <div class="wcard-thumb">
+        <!-- <img src="fm-event.jpg" alt="FM커뮤니케이션즈"> -->
+        <div class="wcard-thumb-ph">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>이미지 추가 예정</span>
+        </div>
+        <div class="wcard-overlay"><span class="wcard-overlay-label">자세히 보기</span></div>
+      </div>
+      <div class="wcard-body">
+        <p class="wcard-cat">Internship · Event Planning</p>
+        <h3 class="wcard-title">FM커뮤니케이션즈<br>오프라인 행사 6건 운영</h3>
+        <div class="wcard-stat"><span class="wcard-stat-val">6건</span><span class="wcard-stat-lbl">행사 운영</span></div>
+        <div class="wcard-tags">
+          <span class="wcard-tag">Event Operation</span>
+          <span class="wcard-tag">IP Marketing</span>
+          <span class="wcard-tag">Goods Planning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wcard reveal" data-project="1">
+      <div class="wcard-thumb">
+        <!-- <img src="ryuten.jpg" alt="류텐아카이브"> -->
+        <div class="wcard-thumb-ph">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>이미지 추가 예정</span>
+        </div>
+        <div class="wcard-overlay"><span class="wcard-overlay-label">자세히 보기</span></div>
+      </div>
+      <div class="wcard-body">
+        <p class="wcard-cat">SNS Media · Content</p>
+        <h3 class="wcard-title">류텐아카이브<br>콘텐츠 기획 &amp; 브랜드 협업</h3>
+        <div class="wcard-stat"><span class="wcard-stat-val">2.3만</span><span class="wcard-stat-lbl">팔로워</span></div>
+        <div class="wcard-tags">
+          <span class="wcard-tag">Content Planning</span>
+          <span class="wcard-tag">Fashion Curation</span>
+          <span class="wcard-tag">Media Kit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wcard reveal" data-project="2">
+      <div class="wcard-thumb">
+        <!-- <img src="ninjamag.jpg" alt="NINJA MAG"> -->
+        <div class="wcard-thumb-ph">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <span>이미지 추가 예정</span>
+        </div>
+        <div class="wcard-overlay"><span class="wcard-overlay-label">자세히 보기</span></div>
+      </div>
+      <div class="wcard-body">
+        <p class="wcard-cat">Event · Flea Market</p>
+        <h3 class="wcard-title">NINJA MAG 플리마켓<br>기획부터 셀러까지</h3>
+        <div class="wcard-stat"><span class="wcard-stat-val">545명</span><span class="wcard-stat-lbl">방문자</span></div>
+        <div class="wcard-tags">
+          <span class="wcard-tag">Event Planning</span>
+          <span class="wcard-tag">On-site Mgmt</span>
+          <span class="wcard-tag">Seller</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" id="modal-close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-hero" id="modal-hero">
+      <div class="modal-hero-ph">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+        <span>대표 이미지 추가 예정</span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-cat" id="modal-cat"></p>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-stats" id="modal-stats"></div>
+      <p class="modal-sub">Photos</p>
+      <div class="modal-photos" id="modal-photos"></div>
+      <div class="modal-tags" id="modal-tags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="sec-label">Key Achievements</p>
+  <h2 class="sec-title">숫자로 증명한<br>성과들</h2>
+  <div class="sec-bar"></div>
+  <div class="ach-grid">
+    <div class="ach-card reveal">
+      <div class="ach-num">대상<sup>★</sup></div>
+      <div class="ach-title">인천공항 주최<br>한국 서비스학회 학술대회</div>
+      <div class="ach-org">대상 (최우수상)</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">4<sup>회</sup></div>
+      <div class="ach-title">공모전 누적 수상</div>
+      <div class="ach-org">아이디어 기획부터 발표까지 주도</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">6<sup>건</sup></div>
+      <div class="ach-title">대형 IP 오프라인 행사 운영</div>
+      <div class="ach-org">FM커뮤니케이션즈 · 우수실습생</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">2.3<sup>만</sup></div>
+      <div class="ach-title">패션 매거진 팔로워</div>
+      <div class="ach-org">류텐아카이브 · 초기 합류 · 콘텐츠 전담</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal-l">
+    <p class="sec-label">Contact</p>
+    <h2 class="sec-title">함께 만들어갈<br>준비가 되어 있습니다.</h2>
+    <p class="contact-sub">브랜드 경험을 직접 기획하고 실행할 기회를 찾고 있습니다.<br>편하게 연락 주세요.</p>
+  </div>
+  <div class="contact-right reveal-r">
+    <a href="mailto:kwangjin1415123@gmail.com" class="contact-link">
+      <div class="contact-link-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="contact-link-text">
+        <div class="contact-link-label">Email</div>
+        <div class="contact-link-val">kwangjin1415123@gmail.com</div>
+      </div>
+    </a>
+    <a href="#" class="contact-link">
+      <div class="contact-link-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+        </svg>
+      </div>
+      <div class="contact-link-text">
+        <div class="contact-link-label">LinkedIn</div>
+        <div class="contact-link-val">링크 추가 예정</div>
+      </div>
+    </a>
+    <a href="#" class="contact-link">
+      <div class="contact-link-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+      <div class="contact-link-text">
+        <div class="contact-link-label">Instagram</div>
+        <div class="contact-link-val">링크 추가 예정</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">JANG KWANGJIN</div>
+  <div class="footer-copy">© 2026 장광진. All rights reserved.</div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.skill-card,.ach-card,.work-item,.trait,.contact-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='4px'; cursor.style.height='4px';
+    ring.style.width='52px'; ring.style.height='52px'; ring.style.opacity='.2';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='8px'; cursor.style.height='8px';
+    ring.style.width='32px'; ring.style.height='32px'; ring.style.opacity='.7';
+  });
+});
+
+// SCROLL PROGRESS
+const prog = document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const pct = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  prog.style.width=pct+'%';
+});
+
+// ACTIVE NAV
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+},{threshold:.4});
+sections.forEach(s=>io.observe(s));
+
+// REVEAL ON SCROLL
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}
+  });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach((el,i)=>{
+  el.style.transitionDelay=(i%4)*0.1+'s';
+  revObs.observe(el);
+});
+
+// COUNTER ANIMATION
+function animCount(el){
+  const target=parseInt(el.dataset.target);
+  const suffix=el.dataset.suffix||'';
+  const duration=1600;
+  const start=performance.now();
+  const isLarge=target>999;
+  const display=isLarge?'2.3만':null;
+  function step(now){
+    const t=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-t,3);
+    if(display){el.textContent=display;return;}
+    el.textContent=Math.floor(ease*target)+(t===1?suffix:'');
+    if(t<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){animCount(e.target);statObs.unobserve(e.target);}
+  });
+},{threshold:.8});
+document.querySelectorAll('.stat-num[data-target]').forEach(el=>statObs.observe(el));
+
+// TYPED HERO
+const phrases=['현장에서 직접 뛰는 사람.','브랜드 경험을 만드는 사람.','공감을 끌어내는 기획자.','아이디어를 현실로 바꾸는 사람.'];
+let pi=0,ci=0,deleting=false;
+const typed=document.getElementById('typed-target');
+function typeLoop(){
+  const phrase=phrases[pi];
+  if(!deleting){
+    typed.textContent=phrase.slice(0,ci+1);
+    ci++;
+    if(ci===phrase.length){setTimeout(()=>{deleting=true;typeLoop();},2600);return;}
+    setTimeout(typeLoop,80);
+  } else {
+    typed.textContent=phrase.slice(0,ci-1);
+    ci--;
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;setTimeout(typeLoop,500);return;}
+    setTimeout(typeLoop,40);
+  }
+}
+setTimeout(typeLoop,1200);
+
+// EXP TABS
+document.querySelectorAll('.exp-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.exp-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.exp-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.panel).classList.add('active');
+  });
+});
+
+// MODAL
+const PH_SVG=`<div class="modal-photo-ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><span>사진 추가 예정</span></div>`;
+
+const projects=[
+  {
+    cat:'Internship · Event Planning',
+    title:'FM커뮤니케이션즈\n오프라인 행사 6건 운영',
+    desc:'국내 탑 프로모션 대행사 FM커뮤니케이션즈에서 인턴으로 근무하며 넥슨·메이플스토리 등 대형 IP의 오프라인 행사 6건을 직접 기획·운영했습니다. 굿즈 기획부터 장소 대관, 현장 통제까지 폭넓은 역할을 소화하며 "오프라인에서의 브랜드 경험이 가장 강한 유대감을 만든다"는 믿음을 실무로 증명했습니다. 우수 실습생으로 선정됐습니다.',
+    stats:[{val:'6건',lbl:'행사 운영'},{val:'우수',lbl:'실습생 선정'},{val:'大IP',lbl:'넥슨·메이플스토리'}],
+    tags:['Event Operation','IP Marketing','Goods Planning','Venue Management','On-site Control'],
+    photos:3
+  },
+  {
+    cat:'SNS Media · Content',
+    title:'류텐아카이브\n콘텐츠 기획 & 브랜드 협업',
+    desc:'팔로워 2.3만의 패션 매거진 류텐아카이브에 초기부터 합류해 콘텐츠 기획·제작·디자인·에디팅을 전담했습니다. 한·일 패션 레퍼런스를 교차 큐레이팅하며 공백 활용과 밈 재구성 같은 훅 전략으로 저장·공유율이 높은 콘텐츠를 꾸준히 제작했습니다. 직접 미디어킷을 만들어 브랜드 협업 광고도 진행했습니다.',
+    stats:[{val:'2.3만',lbl:'팔로워'},{val:'초기',lbl:'합류 멤버'},{val:'직접',lbl:'미디어킷 제작'}],
+    tags:['Content Planning','Fashion Curation','Media Kit','Brand Collab','Design','Editing'],
+    photos:3
+  },
+  {
+    cat:'Event · Flea Market',
+    title:'NINJA MAG 플리마켓\n기획부터 셀러까지',
+    desc:'NINJA MAG 플리마켓에서 아이디어 구체화 단계부터 참여해 현장 안전 동선 관리와 셀러로 직접 뛰었습니다. 기획 단계의 아이디어를 실제 공간에서 작동하게 만드는 실행력을 경험했고, 방문자 545명과 총 매출 1,367만원이라는 결과를 팀과 함께 만들어냈습니다.',
+    stats:[{val:'545명',lbl:'방문자'},{val:'1,367만',lbl:'총매출(원)'},{val:'직접',lbl:'셀러 참가'}],
+    tags:['Event Planning','On-site Mgmt','Seller','Safety Management','Idea Execution'],
+    photos:3
+  }
+];
+
+const backdrop=document.getElementById('modal-backdrop');
+const modalBox=document.getElementById('modal-box');
+
+function openModal(idx){
+  const p=projects[idx];
+  document.getElementById('modal-cat').textContent=p.cat;
+  document.getElementById('modal-title').innerHTML=p.title.replace('\n','<br>');
+  document.getElementById('modal-desc').textContent=p.desc;
+  document.getElementById('modal-stats').innerHTML=p.stats.map(s=>`<div><div class="modal-stat-val">${s.val}</div><div class="modal-stat-lbl">${s.lbl}</div></div>`).join('');
+  document.getElementById('modal-photos').innerHTML=Array(p.photos).fill(`<div class="modal-photo">${PH_SVG}</div>`).join('');
+  document.getElementById('modal-tags').innerHTML=p.tags.map(t=>`<span class="modal-tag">${t}</span>`).join('');
+  backdrop.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  backdrop.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.querySelectorAll('.wcard').forEach(card=>{
+  card.addEventListener('click',()=>openModal(+card.dataset.project));
+});
+document.getElementById('modal-close').addEventListener('click',closeModal);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
